@@ -1,44 +1,54 @@
-# <Topic>
+# Handbook Pattern
 
-## Mental model
+This handbook follows the same term-first structure used by the Bitcoin handbook.
 
-One or two paragraphs: the smallest accurate picture of the structure or
-algorithm. Add an ASCII diagram when the topic is about memory/pointer shape.
+## `010-terms.md`
 
-## Minimal example
+```markdown
+# Mental Model: <Subject> as a System
 
-One tiny Go snippet that makes the mental model observable. Prefer: one good
-path, one trap, one fixed version if needed. One example — not five.
+One paragraph explaining the scope and top-down reading order.
 
-## Complexity
+## Contents
 
-A short table: operation → time → space, with the *reason* in one phrase.
-Complexity without the reason is trivia; the reason is the mental model.
+- [System layer](#system-layer) — [Term A](terms/term-a.md) · [Term B](terms/term-b.md)
 
-| Operation | Time | Why |
-| --------- | ---- | --- |
-| ...       | O(…) | ... |
+## System layer
 
-## How it works
+**[Term A](terms/term-a.md)** is a direct, human-readable working definition followed by the consequence that makes the term useful.
+```
 
-The implementation model in prose: the invariant the structure maintains, or
-the loop invariant the algorithm preserves. This is what lets you re-derive
-the code instead of memorizing it.
+## `terms/<term>.md`
 
-## When to reach for it
+```markdown
+# Term
 
-What follows from the model in practice: workload shapes it wins on, shapes it
-loses on, what you'd use instead. 3–7 bullets.
+Part of [Subject terms](../010-terms.md) → [System layer](../010-terms.md#system-layer).
 
-## Common traps
+A direct definition in ordinary language.
 
-Real bugs people write because they hold the wrong model.
-Prefer **bug → reason → fix** blocks over long bullet runs.
+A second paragraph placing the term inside the larger mechanism and explaining why it matters.
 
-## What to remember
+A third paragraph connects the concise term page to the detailed guide.
 
-3–5 bullets a reader should retain after closing the chapter.
+## Related terms
 
-## Interview questions
+- [Neighboring term](neighboring-term.md) — why it is related
 
-Short questions with one-line strong answers — complete enough to say aloud.
+## Detailed guide
+
+- [Guide title](../guides/path/to/guide.md)
+```
+
+## `guides/`
+
+Long-form guides retain examples, complexity or trade-off tables, implementation invariants, usage guidance, traps, recall points, and interview questions. Every guide links back to the canonical term map and lists its key term pages.
+
+## Navigation rules
+
+- `010-terms.md` is the canonical entry point.
+- Every term listed in the map has exactly one dedicated file.
+- Every term file links back to the parent map and names its category.
+- Related-term links remain inside `terms/`.
+- Detailed material belongs in `guides/` rather than competing with the term map.
+- `README.md` points to the term map instead of duplicating a second table of contents.
